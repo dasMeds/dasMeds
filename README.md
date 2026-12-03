@@ -132,7 +132,7 @@ I'm a developer and creative from the **Philippines**, building across web, back
 
 ---
 
-## Dynamic GitHub Analytics
+## GitHub Analytics
 
 <div align="center">
 
