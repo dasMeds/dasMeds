@@ -1,95 +1,356 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="800" viewBox="0 0 900 800">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1232" viewBox="0 0 900 1232">
   <defs>
     <clipPath id="cc">
-      <rect x="4" y="4" width="892" height="792" rx="16"/>
+      <rect x="4" y="4" width="892" height="1224" rx="16"/>
     </clipPath>
-    
+    <clipPath id="thumb48">
+      <rect x="0" y="0" width="48" height="48" rx="8"/>
+    </clipPath>
+    <clipPath id="thumb44">
+      <rect x="0" y="0" width="44" height="44" rx="8"/>
+    </clipPath>
+
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
       <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000000" flood-opacity="0.35"/>
     </filter>
-    
     <filter id="art-shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity="0.35"/>
     </filter>
-    
-    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#c4868a"/>
-      <stop offset="100%" stop-color="#9a4e52"/>
-    </linearGradient>
-    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8c8a5a"/>
-      <stop offset="100%" stop-color="#606040"/>
-    </linearGradient>
-    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2a1e28"/>
-      <stop offset="100%" stop-color="#4a2845"/>
-    </linearGradient>
-    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#c4888a"/>
-      <stop offset="100%" stop-color="#a06868"/>
-    </linearGradient>
-    <linearGradient id="g5" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#D8A48F"/>
+
+    <linearGradient id="prog" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A3A380"/>
       <stop offset="100%" stop-color="#BB8588"/>
     </linearGradient>
+
+    <style>
+      .sans { font-family: 'Helvetica Neue', Arial, sans-serif; }
+
+      .pulse-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulseDot 1.8s ease-in-out infinite;
+      }
+      @keyframes pulseDot {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.45); opacity: 0.45; }
+      }
+
+      .vinyl-spin {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spin 6s linear infinite;
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .eq-bar {
+        transform-box: fill-box;
+        transform-origin: bottom center;
+      }
+      .b1 { animation: eqA 0.85s ease-in-out infinite alternate; }
+      .b2 { animation: eqB 0.65s ease-in-out infinite alternate; }
+      .b3 { animation: eqC 0.95s ease-in-out infinite alternate; }
+      .b4 { animation: eqD 0.72s ease-in-out infinite alternate; }
+      .b5 { animation: eqB 0.88s ease-in-out infinite alternate; }
+
+      @keyframes eqA { 0% { transform: scaleY(0.28); } 100% { transform: scaleY(1); } }
+      @keyframes eqB { 0% { transform: scaleY(0.95); } 100% { transform: scaleY(0.32); } }
+      @keyframes eqC { 0% { transform: scaleY(0.40); } 100% { transform: scaleY(0.92); } }
+      @keyframes eqD { 0% { transform: scaleY(0.82); } 100% { transform: scaleY(0.25); } }
+
+      .progress-fill {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: scrub 14s ease-in-out infinite;
+      }
+      @keyframes scrub {
+        0% { transform: scaleX(0.18); }
+        50% { transform: scaleX(0.84); }
+        100% { transform: scaleX(0.18); }
+      }
+
+      .idle-bar {
+        transform-box: fill-box;
+        transform-origin: bottom center;
+        animation: idleWave 2.6s ease-in-out infinite;
+      }
+      .d1 { animation-delay: 0s; }
+      .d2 { animation-delay: 0.35s; }
+      .d3 { animation-delay: 0.7s; }
+      @keyframes idleWave {
+        0%, 100% { transform: scaleY(0.55); opacity: 0.45; }
+        50% { transform: scaleY(1); opacity: 0.9; }
+      }
+    </style>
   </defs>
 
-  <!-- card with sweet drop shadow -->
-  <rect x="4" y="4" width="892" height="792" rx="16" fill="#1a1710" filter="url(#shadow)"/>
+  <!-- Card Shell -->
+  <rect x="4" y="4" width="892" height="1224" rx="16" fill="#1a1710" filter="url(#shadow)"/>
 
-  <!-- ── HEADER ── -->
-  <text x="36" y="51" font-family="'Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="800" fill="#EFEBCE" letter-spacing="3">ON REPEAT</text>
+  <!-- Header -->
+  <text x="36" y="42" class="sans" font-size="18" font-weight="800" fill="#EFEBCE" letter-spacing="3">ON REPEAT</text>
+  <text x="36" y="62" class="sans" font-size="11" font-weight="600" fill="#A3A380" letter-spacing="1.6">HEAVY ROTATION · @dasMeds</text>
 
-  <!-- ── CREAM BODY ── -->
-  <rect x="4" y="80" width="892" height="712" fill="#EFEBCE" clip-path="url(#cc)"/>
-
-  <!-- ══ ROW 1: Konsensya ══ -->
-  <text x="46" y="150" font-family="'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#999" text-anchor="middle">1</text>
-  <g transform="translate(72,128)">
-    <rect width="44" height="44" rx="6" fill="url(#g1)" filter="url(#art-shadow)"/>
-    <text x="22" y="22" font-family="Georgia,'Times New Roman',serif" font-size="20" fill="#000000" text-anchor="middle" dominant-baseline="central">♠</text>
+  <rect x="676" y="24" width="188" height="32" rx="16" fill="#29241a" stroke="#A3A38044" stroke-width="1"/>
+  <circle cx="696" cy="40" r="4.5" fill="#A3A380" class="pulse-dot"/>
+  <text x="710" y="44" class="sans" font-size="11" font-weight="700" fill="#EFEBCE" letter-spacing="1.5">NOW SPINNING</text>
+  <g transform="translate(830,31)">
+    <rect x="0" y="2" width="3" height="16" rx="1.5" fill="#A3A380" class="eq-bar b1"/>
+    <rect x="6" y="2" width="3" height="16" rx="1.5" fill="#BB8588" class="eq-bar b2"/>
+    <rect x="12" y="2" width="3" height="16" rx="1.5" fill="#D8A48F" class="eq-bar b3"/>
   </g>
-  <text x="146" y="142" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#1a1710">Konsensya</text>
-  <text x="146" y="166" font-family="'Helvetica Neue',Arial,sans-serif" font-size="17" fill="#777">IV OF SPADES</text>
-  <line x1="28" y1="220" x2="876" y2="220" stroke="#00000012" stroke-width="1"/>
 
-  <!-- ══ ROW 2: Tamis ng Pagkakamali ══ -->
-  <text x="46" y="290" font-family="'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#999" text-anchor="middle">2</text>
-  <g transform="translate(72,268)">
-    <rect width="44" height="44" rx="6" fill="url(#g2)" filter="url(#art-shadow)"/>
-    <text x="22" y="22" font-family="Georgia,'Times New Roman',serif" font-size="20" fill="#000000" text-anchor="middle" dominant-baseline="central">♠</text>
+  <!-- Cream Body -->
+  <rect x="4" y="80" width="892" height="1148" fill="#EFEBCE" clip-path="url(#cc)"/>
+
+  <!-- Row 1 Spotlight -->
+  <rect x="24" y="94" width="852" height="118" rx="12" fill="#1a17100c" stroke="#BB858844" stroke-width="1"/>
+  <rect x="24" y="110" width="4" height="86" rx="2" fill="#BB8588"/>
+  <text x="48" y="148" class="sans" font-size="16" font-weight="700" fill="#9a4e52" text-anchor="middle">1</text>
+
+  <g transform="translate(114,142)">
+    <g class="vinyl-spin">
+      <circle cx="0" cy="0" r="21" fill="#1a1710"/>
+      <circle cx="0" cy="0" r="16" fill="none" stroke="#EFEBCE33" stroke-width="1" stroke-dasharray="14 6"/>
+      <circle cx="0" cy="0" r="11" fill="none" stroke="#A3A38055" stroke-width="1" stroke-dasharray="10 5"/>
+      <circle cx="0" cy="0" r="6" fill="#BB8588"/>
+      <circle cx="0" cy="0" r="2" fill="#1a1710"/>
+    </g>
   </g>
-  <text x="146" y="282" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#1a1710">Tamis ng Pagkakamali</text>
-  <text x="146" y="306" font-family="'Helvetica Neue',Arial,sans-serif" font-size="17" fill="#777">IV OF SPADES</text>
-  <line x1="28" y1="360" x2="876" y2="360" stroke="#00000012" stroke-width="1"/>
 
-  <!-- ══ ROW 3: Sweet Child O' Mine ══ -->
-  <text x="46" y="430" font-family="'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#999" text-anchor="middle">3</text>
-  <g transform="translate(72,408)">
-    <rect width="44" height="44" rx="6" fill="url(#g3)" filter="url(#art-shadow)"/>
-    <text x="22" y="22" font-family="'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">🎸</text>
+  <g transform="translate(70,118)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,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" width="48" height="48" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb48)"/>
+    <rect x="0" y="0" width="48" height="48" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
   </g>
-  <text x="146" y="422" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#1a1710">Sweet Child O’ Mine</text>
-  <text x="146" y="446" font-family="'Helvetica Neue',Arial,sans-serif" font-size="17" fill="#777">Guns N’ Roses</text>
-  <line x1="28" y1="500" x2="876" y2="500" stroke="#00000012" stroke-width="1"/>
 
-  <!-- ══ ROW 4: A Thousand Years ══ -->
-  <text x="46" y="570" font-family="'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#999" text-anchor="middle">4</text>
-  <g transform="translate(72,548)">
-    <rect width="44" height="44" rx="6" fill="url(#g4)" filter="url(#art-shadow)"/>
-    <text x="22" y="22" font-family="'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif" font-size="18" fill="#1a1710" text-anchor="middle" dominant-baseline="central" opacity="0.65">🎵</text>
+  <text x="158" y="136" class="sans" font-size="21" font-weight="800" fill="#1a1710">Konsensya</text>
+  <text x="158" y="159" class="sans" font-size="15" font-weight="500" fill="#5e5b52">IV of Spades · Andalucia (2025)</text>
+
+  <g transform="translate(808,124)">
+    <rect x="0" y="0" width="5" height="26" rx="2.5" fill="#9a4e52" class="eq-bar b1"/>
+    <rect x="9" y="0" width="5" height="26" rx="2.5" fill="#BB8588" class="eq-bar b2"/>
+    <rect x="18" y="0" width="5" height="26" rx="2.5" fill="#A3A380" class="eq-bar b3"/>
+    <rect x="27" y="0" width="5" height="26" rx="2.5" fill="#D8A48F" class="eq-bar b4"/>
+    <rect x="36" y="0" width="5" height="26" rx="2.5" fill="#9a4e52" class="eq-bar b5"/>
   </g>
-  <text x="146" y="562" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#1a1710">A Thousand Years</text>
-  <text x="146" y="586" font-family="'Helvetica Neue',Arial,sans-serif" font-size="17" fill="#777">John Michael Howell, JVKE, ZVC</text>
-  <line x1="28" y1="640" x2="876" y2="640" stroke="#00000012" stroke-width="1"/>
 
-  <!-- ══ ROW 5: Anytime Anywhere ══ -->
-  <text x="46" y="710" font-family="'Helvetica Neue',Arial,sans-serif" font-size="18" fill="#999" text-anchor="middle">5</text>
-  <g transform="translate(72,688)">
-    <rect width="44" height="44" rx="6" fill="url(#g5)" filter="url(#art-shadow)"/>
-    <text x="22" y="22" font-family="'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">🎧</text>
+  <rect x="158" y="184" width="600" height="5" rx="2.5" fill="#1a17101c"/>
+  <rect x="158" y="184" width="600" height="5" rx="2.5" fill="url(#prog)" class="progress-fill"/>
+  <text x="774" y="190" class="sans" font-size="11" font-weight="700" fill="#9a4e52" letter-spacing="1.2">PLAYING</text>
+
+  <!-- Row 2 -->
+  <text x="48" y="263" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">2</text>
+  <g transform="translate(72,236)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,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" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
   </g>
-  <text x="146" y="702" font-family="'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#1a1710">Anytime Anywhere</text>
-  <text x="146" y="726" font-family="'Helvetica Neue',Arial,sans-serif" font-size="17" fill="#777">milet</text>
+  <text x="138" y="255" class="sans" font-size="19" font-weight="700" fill="#1a1710">Tamis ng Pagkakamali</text>
+  <text x="138" y="276" class="sans" font-size="14" fill="#635f54">IV of Spades · Andalucia (2025)</text>
+  <g transform="translate(830,249)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#A3A380" class="idle-bar d2"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#A3A380" class="idle-bar d3"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#A3A380" class="idle-bar d1"/>
+  </g>
+  <line x1="28" y1="292" x2="872" y2="292" stroke="#1a171012" stroke-width="1"/>
 
+  <!-- Row 3 -->
+  <text x="48" y="331" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">3</text>
+  <g transform="translate(72,304)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABYAFgDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAAQDBQECBgcI/8QALxAAAQQCAAQDBwQDAAAAAAAAAQACAxEEIQUSMUEGEzIUIlFhcYGRQlKxwWJyof/EABsBAAEFAQEAAAAAAAAAAAAAAAABAgMEBQYH/8QAJREAAgEDBAEEAwAAAAAAAAAAAAECAwQREhMhMQUjMkFhUXGh/9oADAMBAAIRAxEAPwDwR5IeVIx21C/1LeMlRkyHYSU9A42kIeqfg6qKRapljjk31VxinQVRjtutK7wmA8qqVDYtI5ZdYVEK2jprQLVdhMtoFBWMY/A+KpS5Z01GOmIwzdUmKIFd1BD2vancaHVNf0LJtkD3vYTTtIWJDbrQgeuj56f6ypY0u4+93U8R0FvnmUR2GtKwx6+CqZJDE1pBAJNbUJ4qYnPa6wSNEdimOLfRPCoodnaYfKXAGleYnINEjS8yxeNOEzXtJNCiCe66DhPF3ZMgFGr6kqpVoy7NmxvaeUj0vEALdFOsFdSqTgkr3Bxc4b2QruB4fQb99LPfB1keYponb239FrI6wf6WziB9lE9xs6QNSAOF90KLm9+vuhISo+ehIC80U3EdJAO9X1TOO8k6IK6Bnl0WPvvyyCwPHwVJkROEhsaGtjor6JxA9Np2CGGUDzGkXsqPVpLG1ufJy8GO7mBGyuu8M8Lle4OcajAv8Hp/Cnh4ZDGHPa5pBBAaTu10nh7HjEwlabj8lsjt6P7QPwVWrVuODY8b4/1E5FzBB7Nita0kPIsk/BN4Qka4nZB2T2TEcQfHzvq603sFlzw3us1vJ2UcRWETF+t9VFNKAEtLkAd6+KTmyRtKlkhlOMex3zgH9ShVTsoA1Y+qE7QQu5ieEu6rLXuaba4hDwQ42gNv5LdPNSZuZO3pIaTcPGciOgQ11fJKtxZHN5mgkd9dFuMSVkbiWXYu6sgJrwySLmuUXGL4gle9kZjDCX+sb5e39roMHj4w/LfO1wjY0RNjA9RZ3/JKoeGYeL7G+f3vODSWgDqewXY4HC4czEZJMxvMRdOHSzap1pQj2jofF0Lmq/TlyTN8bRlliCQDtaid4wEgoQu13TkvDcDHjL8kxxxj7BLcnB2uDIHw24fqd1+6rLb+Is2qlO8T0zqxQufEzHc4MUnMOygn47I+O48eQu6pjIMEZd7P7MNdeazaqMrJyRRGXjBg/a3Z+SmgovpGbcOrT988/pGYuM5c7w0QOabtCRfxCrrJNnu1oH8oU2j6M7fXzN/w5aO+c2Gn5OKs8SbDYS7IdF/o0E/9VO7qtVZayY0J6HnB0mTxPBdjeTGZA3vyikhHn48MjnMjkkvR5nVpVSEigksEk7iUnqL2PxDJC0CDHiaB8doyPFHEZmFnmBjf8dKjpYRtQ/A9XtdLCm0NzcQyphyyTPe3sHGwFEMiQDTiokfynYS6K7qSk8tm5mkOy839VgyPd1cT91rawEomWbAEoQLQgQFjuhCAMdFlCEACwhCABCEIAFlCEAZAQhCAP//Z" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="323" class="sans" font-size="19" font-weight="700" fill="#1a1710">Love You Less</text>
+  <text x="138" y="344" class="sans" font-size="14" fill="#635f54">Joji · Piss in the Wind (2026)</text>
+  <g transform="translate(830,317)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#BB8588" class="idle-bar d3"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#BB8588" class="idle-bar d1"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#BB8588" class="idle-bar d2"/>
+  </g>
+  <line x1="28" y1="360" x2="872" y2="360" stroke="#1a171012" stroke-width="1"/>
+
+  <!-- Row 4 -->
+  <text x="48" y="399" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">4</text>
+  <g transform="translate(72,372)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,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" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="391" class="sans" font-size="19" font-weight="700" fill="#1a1710">The Way of the Ghost</text>
+  <text x="138" y="412" class="sans" font-size="14" fill="#635f54">Ilan Eshkeri (feat. Clare Uchima) · Ghost of Tsushima OST</text>
+  <g transform="translate(830,385)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#D8A48F" class="idle-bar d1"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#D8A48F" class="idle-bar d2"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#D8A48F" class="idle-bar d3"/>
+  </g>
+  <line x1="28" y1="428" x2="872" y2="428" stroke="#1a171012" stroke-width="1"/>
+
+  <!-- Row 5 -->
+  <text x="48" y="467" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">5</text>
+  <g transform="translate(72,440)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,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" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="459" class="sans" font-size="19" font-weight="700" fill="#1a1710">Blah Blah</text>
+  <text x="138" y="480" class="sans" font-size="14" fill="#635f54">KAIA · Blah Blah</text>
+  <g transform="translate(830,453)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#9a4e52" class="idle-bar d2"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#9a4e52" class="idle-bar d3"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#9a4e52" class="idle-bar d1"/>
+  </g>
+  <line x1="28" y1="496" x2="872" y2="496" stroke="#1a171012" stroke-width="1"/>
+
+  <!-- Row 6 -->
+  <text x="48" y="535" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">6</text>
+  <g transform="translate(72,508)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABYAFgDASIAAhEBAxEB/8QAGgABAQADAQEAAAAAAAAAAAAAAAECAwUGBP/EACsQAAIBAwMDAgYDAQAAAAAAAAABEQIDIQQxQQUSE1FhBhQVInGhMoGRsf/EABsBAQACAwEBAAAAAAAAAAAAAAABAwIEBQYH/8QAJREAAgICAQMDBQAAAAAAAAAAAAECAwQREgUhMRNR0SMkQWFx/9oADAMBAAIRAxEAPwDw8YkqcB7FpUr0PMn1NE5HDgz7VIdPoNk6ZrWxdmEg9wRobhStjLtCWIA0YNPdGUDZlq2wNk6MeQEAQP6NlOyNWWsmSqgMlPRnVMOMuMGvTXfPZVajdr/DNPLcwc+3X8n1GqzVCs3/AL6Ht21coyjHkml5K7bPTlFvw+3wdGJWxeTFY5wanda1Xj7XDWHGDBLZa5JeTf8As1XqvFaruVP7aV3M27ycrqN16nUW9Baf8n3XavSlcGdcOT0U5Fqqhv8AL8f0+7TN12aK2nNSnJtqUIR2pJYSJUzF92Wx2orZj/YCAII8lUQTJUgQFhyYavT2tXZdu6sPZ8p+qM+Sy0Sm09oSipJxktpnnKtZrOl3Hp6qlXSsp1KZRfq1X1Sm53PwOJp9o2NnxJViwnvLfucSVn14OtTVC2Ck13Z47Ny7sW50wn2TTXwdi71XVa654NLT41W4Ubx+Tq9L0VGjoc/ddq/lW+fY5nw3TTN6p0rvlKTvLMmpkyUH6cFpHZ6XCV8VlXPlJ+P0V1Zwg3Ji9yxBpnZbbCBVkAE4yPwR52ktLBA5HA5D2AON1/TKqz5parpxviDz8KT0PXVXcs26aU+3u+5HArpdLp/EnZw39PR4vrVf3DlFdj0HQdPVZtVXHUmrkOFwddexyugN/IqeKqoOqm1uc3Ibdj2em6bFRxocfYj3KR78lkoN4kRsCoABzsFsRsQAXmStehOXkvGQD566e/D/AGeZvW5vNelUfs9U6Z/B8dWgpep8kYjb3Nqi1V72czPw3kJJE6RR2aKj3b/6dCnK9zVbtqlQlCRtWxROXKTZvUV+nBQ9iN5yXYj35K0YFoWQEgCSOYKgABzgvAAIMVKK1kAApE4QABHKLugABswAAf/Z" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="527" class="sans" font-size="19" font-weight="700" fill="#1a1710">Drag Path</text>
+  <text x="138" y="548" class="sans" font-size="14" fill="#635f54">Twenty One Pilots · Breach: Digital Remains</text>
+  <g transform="translate(830,521)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#A3A380" class="idle-bar d3"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#A3A380" class="idle-bar d1"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#A3A380" class="idle-bar d2"/>
+  </g>
+  <line x1="28" y1="564" x2="872" y2="564" stroke="#1a171012" stroke-width="1"/>
+
+  <!-- Row 7 -->
+  <text x="48" y="603" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">7</text>
+  <g transform="translate(72,576)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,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" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="595" class="sans" font-size="19" font-weight="700" fill="#1a1710">Chlorine</text>
+  <text x="138" y="616" class="sans" font-size="14" fill="#635f54">Twenty One Pilots · Trench (2018)</text>
+  <g transform="translate(830,589)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#BB8588" class="idle-bar d1"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#BB8588" class="idle-bar d2"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#BB8588" class="idle-bar d3"/>
+  </g>
+  <line x1="28" y1="632" x2="872" y2="632" stroke="#1a171012" stroke-width="1"/>
+
+  <!-- Row 8 -->
+  <text x="48" y="671" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">8</text>
+  <g transform="translate(72,644)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABYAFgDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAAQDBQECBgcI/8QALxAAAQQCAAQDBwQDAAAAAAAAAQACAxEEIQUSMUEGEzIUIlFhcYGRQlKxwWJyof/EABsBAAEFAQEAAAAAAAAAAAAAAAABAgMEBQYH/8QAJREAAgEDBAEEAwAAAAAAAAAAAAECAwQREhMhMQUjMkFhUXGh/9oADAMBAAIRAxEAPwDwR5IeVIx21C/1LeMlRkyHYSU9A42kIeqfg6qKRapljjk31VxinQVRjtutK7wmA8qqVDYtI5ZdYVEK2jprQLVdhMtoFBWMY/A+KpS5Z01GOmIwzdUmKIFd1BD2vancaHVNf0LJtkD3vYTTtIWJDbrQgeuj56f6ypY0u4+93U8R0FvnmUR2GtKwx6+CqZJDE1pBAJNbUJ4qYnPa6wSNEdimOLfRPCoodnaYfKXAGleYnINEjS8yxeNOEzXtJNCiCe66DhPF3ZMgFGr6kqpVoy7NmxvaeUj0vEALdFOsFdSqTgkr3Bxc4b2QruB4fQb99LPfB1keYponb239FrI6wf6WziB9lE9xs6QNSAOF90KLm9+vuhISo+ehIC80U3EdJAO9X1TOO8k6IK6Bnl0WPvvyyCwPHwVJkROEhsaGtjor6JxA9Np2CGGUDzGkXsqPVpLG1ufJy8GO7mBGyuu8M8Lle4OcajAv8Hp/Cnh4ZDGHPa5pBBAaTu10nh7HjEwlabj8lsjt6P7QPwVWrVuODY8b4/1E5FzBB7Nita0kPIsk/BN4Qka4nZB2T2TEcQfHzvq603sFlzw3us1vJ2UcRWETF+t9VFNKAEtLkAd6+KTmyRtKlkhlOMex3zgH9ShVTsoA1Y+qE7QQu5ieEu6rLXuaba4hDwQ42gNv5LdPNSZuZO3pIaTcPGciOgQ11fJKtxZHN5mgkd9dFuMSVkbiWXYu6sgJrwySLmuUXGL4gle9kZjDCX+sb5e39roMHj4w/LfO1wjY0RNjA9RZ3/JKoeGYeL7G+f3vODSWgDqewXY4HC4czEZJMxvMRdOHSzap1pQj2jofF0Lmq/TlyTN8bRlliCQDtaid4wEgoQu13TkvDcDHjL8kxxxj7BLcnB2uDIHw24fqd1+6rLb+Is2qlO8T0zqxQufEzHc4MUnMOygn47I+O48eQu6pjIMEZd7P7MNdeazaqMrJyRRGXjBg/a3Z+SmgovpGbcOrT988/pGYuM5c7w0QOabtCRfxCrrJNnu1oH8oU2j6M7fXzN/w5aO+c2Gn5OKs8SbDYS7IdF/o0E/9VO7qtVZayY0J6HnB0mTxPBdjeTGZA3vyikhHn48MjnMjkkvR5nVpVSEigksEk7iUnqL2PxDJC0CDHiaB8doyPFHEZmFnmBjf8dKjpYRtQ/A9XtdLCm0NzcQyphyyTPe3sHGwFEMiQDTiokfynYS6K7qSk8tm5mkOy839VgyPd1cT91rawEomWbAEoQLQgQFjuhCAMdFlCEACwhCABCEIAFlCEAZAQhCAP//Z" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="663" class="sans" font-size="19" font-weight="700" fill="#1a1710">Past Won&#x27;t Leave My Bed</text>
+  <text x="138" y="684" class="sans" font-size="14" fill="#635f54">Joji · Piss in the Wind</text>
+  <g transform="translate(830,657)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#D8A48F" class="idle-bar d2"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#D8A48F" class="idle-bar d3"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#D8A48F" class="idle-bar d1"/>
+  </g>
+  <line x1="28" y1="700" x2="872" y2="700" stroke="#1a171012" stroke-width="1"/>
+
+  <!-- Row 9 -->
+  <text x="48" y="739" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">9</text>
+  <g transform="translate(72,712)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABYAFgDASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAAAAMCBAEFBgf/xAAtEAABBAEDAwMDAwUAAAAAAAABAAIDEQQFITESQVETInEGMmEUM0JSgaGx4f/EABoBAAIDAQEAAAAAAAAAAAAAAAACAQMEBgX/xAAiEQACAgICAgMBAQAAAAAAAAAAAQIDBBEhMQUSE0FxBlH/2gAMAwEAAhEDEQA/APApzua8qubViWup1JLhskNgslRPCJD0AlUpHepZJPx2Uit6LDpWN5cAsNnYf5Kk4UsXSNFbmzZhwIsG0ErXh5FFpKm2d9+42jRKmi5e6wVFrg4WDupIGMtAKFmP7kIJLsn3H5SnXSZKKcbS3nsoHKOc4jpAG3lV2BzhsCfhXnw+u+KPgOeBfyV2+kfTsWLhH1GB8h7lV2XRrXJswvGWZsn69I83exw5BChWy6TXoBHI4NaBRrYLn37J4T9lsxZWM8ebgyARaCsJzKWsM2XX2CslVcL+RVkpWXQ6GR/duhRZyhAxakPudflLcVKQnqPylE7oGG4zHPl9llw3bXmxX+aW8ydXzMGA+nq8Esl0YjGdvg8Kr9JBrtch692AEm/x/wBW+1fQ2ZGR6cUIfbi4ENFNs77rHdZFTSkdL4vDusxHZQ+d6+zkNSyZp4BkTCg8kClo3OJK7b65ghwdLwMWJoG7nbd1xBC0USUo7R4vmKpU5Drk9vS3+haCgLNd1eeV2XcUdMI8lMBSYP20w7JC9cIawgIUGIQSWpOTfNpTvwmTG5HkcEn/AGlFAzLelZbsHOjmaA6vaQe4K9LfI4wenGeku5cvKCuwg1ObJ06H9PKyOYCnucLqh4WLKr9tNHU/z2d8KnVL9RofrmeZ+dHDMwVE2muBsOHlczyFuNbyZJpOmTKMxHPW2ja1IGy1Ur1gkc75Sfy5U5/6RHKmAXAALAamQ/uj4VjMMUWGDpYAhYCygsJNQhCAHuvqNKF7JrwbdZ7qFKBiJVvTsw4k1lvVGfuaqjtlgX3UOKa0yyq2VUlOL5Q/WMuPImLhCGNIsU2lqa/st1jtZkY0kcovo3B7gLVPjDSa4Sw44LMpSs1a/sUVFri14cFJyWVajDJlxjg8WFMKiywbBoqyyb+vY+VGiYy32O5QstogEGwhA5bexwcfCW5pQhBLIuaSmY2NLkStjhY5zz2CEJZPUWy/GrVtsYS6bOpxtGjxcGQEepkEe53j8Bc7kYPvdQ2CELBTZJttnYeUwqaq4xjHhGnniIcekGkkRuJ4QheiujhrIpSGCOgoOCEKStoyxzmbtNIQhSJtn//Z" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="731" class="sans" font-size="19" font-weight="700" fill="#1a1710">Like You Do</text>
+  <text x="138" y="752" class="sans" font-size="14" fill="#635f54">Joji · Nectar (2020)</text>
+  <g transform="translate(830,725)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#9a4e52" class="idle-bar d3"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#9a4e52" class="idle-bar d1"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#9a4e52" class="idle-bar d2"/>
+  </g>
+  <line x1="28" y1="768" x2="872" y2="768" stroke="#1a171012" stroke-width="1"/>
+
+  <!-- Row 10 -->
+  <text x="48" y="807" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">10</text>
+  <g transform="translate(72,780)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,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" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="799" class="sans" font-size="19" font-weight="700" fill="#1a1710">Harvey</text>
+  <text x="138" y="820" class="sans" font-size="14" fill="#635f54">Her&#x27;s · Invitation to Her&#x27;s</text>
+  <g transform="translate(830,793)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#A3A380" class="idle-bar d1"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#A3A380" class="idle-bar d2"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#A3A380" class="idle-bar d3"/>
+  </g>
+  <line x1="28" y1="836" x2="872" y2="836" stroke="#1a171012" stroke-width="1"/>
+
+  <!-- Row 11 -->
+  <text x="48" y="875" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">11</text>
+  <g transform="translate(72,848)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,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" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="867" class="sans" font-size="19" font-weight="700" fill="#1a1710">Isang Pag-Ibig</text>
+  <text x="138" y="888" class="sans" font-size="14" fill="#635f54">IV of Spades · Single (2026)</text>
+  <g transform="translate(830,861)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#BB8588" class="idle-bar d2"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#BB8588" class="idle-bar d3"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#BB8588" class="idle-bar d1"/>
+  </g>
+  <line x1="28" y1="904" x2="872" y2="904" stroke="#1a171012" stroke-width="1"/>
+
+  <!-- Row 12 -->
+  <text x="48" y="943" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">12</text>
+  <g transform="translate(72,916)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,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" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="935" class="sans" font-size="17" font-weight="700" fill="#1a1710">Ace Combat 8: Wings of Theve Main Theme (&quot;Everflow&quot;)</text>
+  <text x="138" y="956" class="sans" font-size="14" fill="#635f54">Keiki Kobayashi (feat. Sara Parkman) · PROJECT ACES</text>
+  <g transform="translate(830,929)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#D8A48F" class="idle-bar d3"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#D8A48F" class="idle-bar d1"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#D8A48F" class="idle-bar d2"/>
+  </g>
+  <line x1="28" y1="972" x2="872" y2="972" stroke="#1a171012" stroke-width="1"/>
+
+  <!-- Row 13 -->
+  <text x="48" y="1011" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">13</text>
+  <g transform="translate(72,984)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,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" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="1003" class="sans" font-size="19" font-weight="700" fill="#1a1710">Journey of a Lifetime ~ Frieren Main Theme</text>
+  <text x="138" y="1024" class="sans" font-size="14" fill="#635f54">Evan Call · Frieren: Beyond Journey&#x27;s End OST</text>
+  <g transform="translate(830,997)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#9a4e52" class="idle-bar d1"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#9a4e52" class="idle-bar d2"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#9a4e52" class="idle-bar d3"/>
+  </g>
+  <line x1="28" y1="1040" x2="872" y2="1040" stroke="#1a171012" stroke-width="1"/>
+
+  <!-- Row 14 -->
+  <text x="48" y="1079" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">14</text>
+  <g transform="translate(72,1052)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABYAFgDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAAQFBwEDBgII/8QANRAAAgEDAwIFAQUHBQAAAAAAAQIDAAQRBRIhMUEGEyJRYXEHFCOBkTJCUnKhweEVJEOx8f/EABsBAAICAwEAAAAAAAAAAAAAAAMEAgUAAQcG/8QAJREAAgIBBAICAgMAAAAAAAAAAQIAAxEEEiExE0EFcSIyUWGR/9oADAMBAAIRAxEAPwClIU8y0jcDtj8xUva26lASODzUZ4cZJ4ZoXOArBs9cA9at/wAIpodvputW6Sx6klrOjWbTQBDcM8TIFw3QbiDz7ZqhsQs5TOJ1rR6lKdMmoKFsgdfePqVlFaok7KehrTe2qgnphhVv6/oupfddQt7fSLMQrEB5vmAOotlQsQCAc+psjvn4rPj2XTrrwy0j6laTxS31uoW2s9p05Qh3gnALA5GPfFYKWU5z1Nv8nTYgQV8E+jnH+D77x1Pne5QJuHQgkUmxJHBxipnxRDawa3dxWFwbqzDnyZihTzF/iwen0qMVQeo61d1vlQZy3W0BL2UepqbBWtDnsOlOMgHGa9pa7sHBOfijCV7HBxI2sgGp6305GxkVJ22jwvwRz81sDMEbQJyHPtRXZXGiRKnAANFbxNeZZjwDcw2niqxa8WJrZ5FSUSrlNhIzkfTNWpp134ZYH72beK7k3dBtiH4xCnA5BCkHPtVG205jmUn0spyDUtLqW5twNU+oQ7sgZnS/idRWaDW7lSD6Mu21n8K7LcXs8D3sGAZjIzI+WjDgtn23nI6gtSN1PoraWIRPo+/z4mvVRgI2UKu4xj655X5qrrfUg8HqPOMVHT6k0bEZ46UurOeNstL6tNWocWtgxn7UL/RrrXoJvDwiS0MABMShctls7lHCkcDjqMHvXKLecYEjFR8UndnFxIOoznFM267HV5ULIOT/AOVbqMCc2vbdYc8xpLiEjMnm5PPC/wCa3peRqfSszL/L/mp/w7dadLdW4PlJhs4dV/Q11jSafEquYbdk+/PCXCAqABkVBrtvcENJ5OROEttQhPpCzZ/kJpyPV7SNgJZZIz8owq0Gv/BlxAlvfjTxJnAOza36riuS8VaHY6faSajpd28tkmGeGdCSFJA3Rv3xnoakmoBMXt0RUEyGGrWUwCx3cTk9i2DRXP6lpHnXs/lxhY22lHPADH+2KKZAY8xXxp/MTbmPkZ7g+1eFcgda3MuYzjqKUPU0sVyJ6PeVPEcjnKjg9603khI3ds0QOyYZGw3vWm4O2FhmsFXORJ2awlCrGKKvmysMclTUjYwnzoy8e9SBkkZwKj7clX3Ac4NSunz/AO0j6hgMZHepOcdSurTccme9eS0JgitIwrJwSoxx81bP2X2kU/gua2niWQPMGIYdap66IMzMmSB1NXJ9l9x938JlpMjEu/pzjmgW/qIelMsYrN4PlTVN72kTK8gcK3Q4PGPj4qV8Z6THF4N1Z9pjZwrEfu7t65wvQD6V1llq0F6ssRjZJ4uqP1x7iuI+0zVT/p0GnbyPPmXOeuF9R/tQVYswAkrk2qSZXd46b3klL8E7FU4GMcEj9aKRuklvriVI2SMIQTuzkg9KKst4XiViaWywbgImhYHjkk4welZ8gA8jcTT8UHmSopKxKTwW4A+TWb2FLYOYrhJSG2gqCA3yKGpAGDLl6yTn1I9UVWJA9Kg/n9K1yp5ySYUKpPHOcYp9haxRKrrJ5pHqbIwPoKLREnmKGeK2jJOWk5wMVM2KvLRc0M5CrIGOMqxB6HpTVkCLVl7gkU1DHA0hiuHxE5IWQdVPY/StUkMmn3TRTr1HUHhh7g0AnIk602ttMWjLu34YO7+n51aHg3xBdWVmlkyrGhVTIQM8dj04NcZax2rWhKQsJRjhDwa6LRrrZIkT6bcBegbzX4/P2pe1wwx1Gqqihznud9JrFgbyKaKRxLGNpc8llPY1X32haj5uqxSZG6JGZQeuT0H1qd8ST6fYQRXkaRi8ZeVViQCOhPzVbatJc6heSkDPlZd27Z6/4ArWmGTu9QGs4G2K6bvYXEzM3OBn+Js0VNC1RraJUARVXdt75PJNFWIdR3Kvn1Nt4IvQyDaMc0nfXKTpGkcSx7eCV7mn4LYzIJGfJzwvuKJdCvZYJLq2tZPKR9uQOM+2aSN4H9T0Zodue5GtDF5ZeRmedz+yBgL9T3rLWksUIBIw/wC6D/3WU3xuMgZxg9xTUYLEOSox2PetFoIJIqaEgNxyaatrhmtxBdxLPF0A/eX+U05tRiwkGSe2K8vZKYg0anOefpWbpnhBhAr2k4ezkWZM52v6WH5VO2Wu36xu81ugyNofzAOfmuakimXGyeTj3Y/pXgI3moTH6mP/ABkj+lRKKeTMLWAbVkpdxX+rqzyr5NsR6x1Yj5/hFEcabFEIHlp0OM7j7nPWvUF0beIxFXCE7iGJOT7mlPvDR+YAOCcr8VNTxiJ2UknM2b1+7Iysdwyv5AmikTcFXcKmATkfGaKKTmL+IzqIZI4IJXjdS5wqhkycdyOwrYdTvGsWtluCIGBG3oAD1x7ZoopDaD3PSbiOBIJI4ljk3xu8h/ZIOAv196d1E2rtGLK2e3VYwGLnJZu5ooohHIMBngiIF2dx6VAA28CpFbeaF5EfaNq7jk9qKK1YxU4EJRWHBJj1jZtPZSRwWtvLIfxGlblgo7Dnio0wzJI08f4cpPBTjFFFQQ/kRJ2IAimaHill2mYMcc89636nKnkQQrBCsaEsWQEFye2TRRRQMkRVjgEyGVN7lsYHtRRRRopif//Z" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="1071" class="sans" font-size="19" font-weight="700" fill="#1a1710">Dancing on the Edge</text>
+  <text x="138" y="1092" class="sans" font-size="14" fill="#635f54">Jimmie Asche &amp; Rachel Farago · War Thunder OST</text>
+  <g transform="translate(830,1065)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#A3A380" class="idle-bar d2"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#A3A380" class="idle-bar d3"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#A3A380" class="idle-bar d1"/>
+  </g>
+  <line x1="28" y1="1108" x2="872" y2="1108" stroke="#1a171012" stroke-width="1"/>
+
+  <!-- Row 15 -->
+  <text x="48" y="1147" class="sans" font-size="15" font-weight="600" fill="#7d7868" text-anchor="middle">15</text>
+  <g transform="translate(72,1120)" filter="url(#art-shadow)">
+    <image href="data:image/jpeg;base64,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" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#thumb44)"/>
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="none" stroke="#1a171022" stroke-width="1"/>
+  </g>
+  <text x="138" y="1139" class="sans" font-size="19" font-weight="700" fill="#1a1710">Rennala, Queen of the Full Moon</text>
+  <text x="138" y="1160" class="sans" font-size="14" fill="#635f54">Yuka Kitamura · Elden Ring OST</text>
+  <g transform="translate(830,1133)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#BB8588" class="idle-bar d3"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#BB8588" class="idle-bar d1"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#BB8588" class="idle-bar d2"/>
+  </g>
+
+  <!-- Footer -->
+  <line x1="28" y1="1182" x2="872" y2="1182" stroke="#1a171014" stroke-width="1"/>
+  <text x="36" y="1210" class="sans" font-size="11" font-weight="700" fill="#1a171077" letter-spacing="2">CURATED PLAYLIST · 15 TRACKS ON REPEAT</text>
+  <text x="864" y="1210" class="sans" font-size="11" font-weight="700" fill="#9a4e52" text-anchor="end" letter-spacing="1.4">LOOPING</text>
 </svg>

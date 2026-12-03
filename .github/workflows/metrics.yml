@@ -29,6 +29,7 @@ jobs:
           template: classic
           base: header, activity, community, repositories, metadata
           config_timezone: Asia/Manila
+          config_padding: 2%, 8%
           use_prebuilt_image: yes
 
           # Isometric commit calendar
@@ -43,9 +44,8 @@ jobs:
           # Lines of code
           plugin_lines: yes
 
-          # GitHub achievements
-          plugin_achievements: yes
-          plugin_achievements_threshold: C
+          # Disabled: upstream query hits deprecated GitHub Projects (classic) GraphQL field
+          plugin_achievements: no
 
           # Automatically enabled when METRICS_TOKEN secret is configured
           plugin_habits: ${{ secrets.METRICS_TOKEN != '' }}
