@@ -29,8 +29,10 @@ jobs:
           template: classic
           base: header, activity, community, repositories, metadata
           config_timezone: Asia/Manila
-          config_padding: 2%, 8%
+          config_padding: 10%
           use_prebuilt_image: yes
+          extras_css: |
+            footer { padding-bottom: 14px !important; }
 
           # Isometric commit calendar
           plugin_isocalendar: yes

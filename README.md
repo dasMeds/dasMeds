@@ -4,14 +4,14 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:191A1D,45:606040,100:9A4E52&height=210&section=header&text=Pat%20Kristian%20Manalastas&fontSize=38&fontColor=EFEBCE&fontAlignY=38&desc=%40dasMeds%20%C2%B7%20Developer%20%C2%B7%20Creative%20Eye&descAlignY=60&descSize=16&animation=fadeIn" width="100%" alt="Pat Kristian Manalastas Banner" />
 
 <!-- Dynamic Typing Tagline -->
-<a href="https://manalastas-official-portfolio.netlify.app/">
+<a href="https://dasmedsportfoliogithubio.vercel.app/#home">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=1000&color=A3A380&center=true&vCenter=true&width=620&lines=Full-Stack+%26+Desktop+Developer;C%23+%2F+.NET+%C2%B7+PHP+%C2%B7+Java+%C2%B7+JavaScript;Video+Editor+%26+Visual+Storyteller;Photographer+%C2%B7+Based+in+the+Philippines" alt="Typing SVG" />
 </a>
 
 <br />
 
 <!-- Social Links & Live Profile View Counter -->
-<a href="https://manalastas-official-portfolio.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-A3A380?style=for-the-badge&logo=netlify&logoColor=191A1D" alt="Portfolio" /></a>
+<a href="https://dasmedsportfoliogithubio.vercel.app/#home"><img src="https://img.shields.io/badge/Portfolio-A3A380?style=for-the-badge&logo=vercel&logoColor=191A1D" alt="Portfolio" /></a>
 <a href="https://www.linkedin.com/in/pat-kristian-manalastas-2179682a3"><img src="https://img.shields.io/badge/LinkedIn-BB8588?style=for-the-badge&logo=linkedin&logoColor=191A1D" alt="LinkedIn" /></a>
 <a href="https://www.instagram.com/das.krstn/?hl=en"><img src="https://img.shields.io/badge/Instagram-D8A48F?style=for-the-badge&logo=instagram&logoColor=191A1D" alt="Instagram" /></a>
 <a href="https://discord.com/users/dasmeds"><img src="https://img.shields.io/badge/dasmeds-D7CE93?style=for-the-badge&logo=discord&logoColor=191A1D" alt="Discord" /></a>
@@ -114,7 +114,7 @@ I'm a developer and creative from the **Philippines**, building across web, back
 | **[CareRoute](https://github.com/dasMeds/CareRoute)** | Web &amp; mobile-based hospital ER capacity tracker, pre-arrival triage, and patient navigation prototype for Valenzuela City. | `JavaScript` · `HTML` · `CSS` | ![Last Commit](https://img.shields.io/github/last-commit/dasMeds/CareRoute?style=flat-square&color=D7CE93&labelColor=191A1D) |
 | **[Santi-Blinds](https://github.com/dasMeds/Santi-Blinds)** ([Live](https://santi-blinds.vercel.app)) | Custom storefront, customer quotation portal, and admin analytics dashboard for a window-coverings business. | `PHP` · `MySQL` · `JS` · `Vercel` | ![Last Commit](https://img.shields.io/github/last-commit/dasMeds/Santi-Blinds?style=flat-square&color=D8A48F&labelColor=191A1D) |
 | **[Online_Enrollment](https://github.com/dasMeds/Online_Enrollment)** | Role-checked student enrollment and admin management portal with prepared SQL queries and CSRF protection. | `PHP` · `MySQL` · `CSS` | ![Last Commit](https://img.shields.io/github/last-commit/dasMeds/Online_Enrollment?style=flat-square&color=A3A380&labelColor=191A1D) |
-| **[Portfolio Website](https://github.com/dasMeds/dasmedsPortfolio.github.io)** ([Live](https://dasmedsportfoliogithubio.vercel.app)) | Personal portfolio website showcasing projects, visuals, and interactive UI. | `HTML` · `CSS` · `JS` | ![Last Commit](https://img.shields.io/github/last-commit/dasMeds/dasmedsPortfolio.github.io?style=flat-square&color=BB8588&labelColor=191A1D) |
+| **[Portfolio Website](https://github.com/dasMeds/dasmedsPortfolio.github.io)** ([Live](https://dasmedsportfoliogithubio.vercel.app/#home)) | Personal portfolio website showcasing projects, visuals, and interactive UI. | `HTML` · `CSS` · `JS` | ![Last Commit](https://img.shields.io/github/last-commit/dasMeds/dasmedsPortfolio.github.io?style=flat-square&color=BB8588&labelColor=191A1D) |
 
 <details>
 <summary><b>More Java Swing &amp; Practice Projects</b></summary>
@@ -179,7 +179,7 @@ I'm a developer and creative from the **Philippines**, building across web, back
 
 <br />
 
-<a href="https://manalastas-official-portfolio.netlify.app/"><img src="https://img.shields.io/badge/See_My_Work-A3A380?style=for-the-badge&logo=netlify&logoColor=191A1D" alt="Visit my Portfolio" /></a>
+<a href="https://dasmedsportfoliogithubio.vercel.app/#home"><img src="https://img.shields.io/badge/See_My_Work-A3A380?style=for-the-badge&logo=vercel&logoColor=191A1D" alt="Visit my Portfolio" /></a>
 
 <br /><br />
 
