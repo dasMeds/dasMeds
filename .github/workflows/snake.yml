@@ -29,7 +29,8 @@ jobs:
             dist/github-snake.svg?color_snake=#BB8588&color_dots=#ebedf0,#D7CE93,#D8A48F,#A3A380,#606040
             dist/github-snake-dark.svg?palette=github-dark&color_snake=#BB8588&color_dots=#161b22,#606040,#A3A380,#D8A48F,#EFEBCE
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Uses METRICS_TOKEN (when configured) so private contributions are included
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
 
       - name: Push snake animation to output branch
         uses: crazy-max/ghaction-github-pages@v3
